@@ -51,6 +51,7 @@ export function subscribePlaces(
           userId: String(data.userId),
           name: data.name ?? null,
           notes: data.notes ?? null,
+          hasPiano: data.type === "cafe" && data.hasPiano === true,
         };
       });
       onData(places);
@@ -61,7 +62,7 @@ export function subscribePlaces(
 
 export async function updatePlace(
   id: string,
-  patch: { name?: string; notes?: string },
+  patch: { name?: string; notes?: string; hasPiano?: boolean },
 ): Promise<void> {
   if (!db) throw new Error("Firebase is not configured");
   await updateDoc(doc(db, "places", id), patch);

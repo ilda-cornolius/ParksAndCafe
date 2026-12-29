@@ -11,4 +11,6 @@ export interface Place {
   userId: string;
   name?: string | null;
   notes?: string | null;
+  /** True only for cafes marked as having a piano. */
+  hasPiano: boolean;
 }

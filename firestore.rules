@@ -24,7 +24,10 @@ service cloud.firestore {
             || request.resource.data.name is string)
         && (!('notes' in request.resource.data)
             || request.resource.data.notes == null
-            || request.resource.data.notes is string);
+            || request.resource.data.notes is string)
+        && (!('hasPiano' in request.resource.data)
+            || request.resource.data.hasPiano == null
+            || request.resource.data.hasPiano is bool);
     }
 
     match /places/{placeId} {

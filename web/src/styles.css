@@ -200,6 +200,65 @@ textarea {
   color: var(--dusk);
 }
 
+.place-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+}
+
+.piano-icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+}
+
+.piano-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.6rem 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: var(--sand);
+  color: var(--espresso);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.piano-toggle {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.6rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--espresso) 35%, transparent);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--espresso);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.piano-toggle:hover {
+  background: color-mix(in srgb, var(--sand) 60%, transparent);
+}
+
+.piano-toggle[aria-pressed="true"] {
+  background: var(--coffee);
+  border-color: var(--coffee);
+  color: var(--cream);
+}
+
+.piano-toggle-state {
+  min-width: 3.6rem;
+  padding-left: 0.6rem;
+  border-left: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 .meta {
   margin: 0.35rem 0 0;
   color: var(--coffee);

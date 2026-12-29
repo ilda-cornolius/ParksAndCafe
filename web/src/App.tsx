@@ -22,6 +22,16 @@ function formatWhen(date: Date | null) {
   }).format(date);
 }
 
+function PianoIcon() {
+  return (
+    <svg className="piano-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="3" y="5" width="18" height="14" rx="1.5" fill="none" stroke="currentColor" strokeWidth="2" />
+      <path d="M9 12v7M15 12v7" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M7 5h4v8H7zM13 5h4v8h-4z" fill="currentColor" />
+    </svg>
+  );
+}
+
 export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [places, setPlaces] = useState<Place[]>([]);
@@ -30,6 +40,7 @@ export default function App() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draftName, setDraftName] = useState("");
   const [draftNotes, setDraftNotes] = useState("");
+  const [draftHasPiano, setDraftHasPiano] = useState(false);
 
   useEffect(() => {
     if (!auth) return;
@@ -74,10 +85,15 @@ export default function App() {
     setEditingId(place.id);
     setDraftName(place.name ?? "");
     setDraftNotes(place.notes ?? "");
+    setDraftHasPiano(place.hasPiano);
   }
 
-  async function saveEdit(id: string) {
-    await updatePlace(id, { name: draftName.trim(), notes: draftNotes.trim() });
+  async function saveEdit(place: Place) {
+    await updatePlace(place.id, {
+      name: draftName.trim(),
+      notes: draftNotes.trim(),
+      ...(place.type === "cafe" ? { hasPiano: draftHasPiano } : {}),
+    });
     setEditingId(null);
   }
 
@@ -150,10 +166,18 @@ export default function App() {
               <li key={place.id} className="place">
                 <span className={`badge ${place.type}`}>{place.type}</span>
                 <div>
-                  <h2 className="place-title">
-                    {place.name?.trim() ||
-                      `${place.lat.toFixed(5)}, ${place.lng.toFixed(5)}`}
-                  </h2>
+                  <div className="place-heading">
+                    <h2 className="place-title">
+                      {place.name?.trim() ||
+                        `${place.lat.toFixed(5)}, ${place.lng.toFixed(5)}`}
+                    </h2>
+                    {place.hasPiano && (
+                      <span className="piano-tag" title="This cafe has a piano">
+                        <PianoIcon />
+                        Piano
+                      </span>
+                    )}
+                  </div>
                   <p className="meta">
                     {formatWhen(place.createdAt)} ·{" "}
                     <a href={mapsUrl(place.lat, place.lng)} target="_blank" rel="noreferrer">
@@ -178,11 +202,25 @@ export default function App() {
                         rows={3}
                         aria-label="Notes"
                       />
+                      {place.type === "cafe" && (
+                        <button
+                          type="button"
+                          className="piano-toggle"
+                          aria-pressed={draftHasPiano}
+                          onClick={() => setDraftHasPiano((on) => !on)}
+                        >
+                          <PianoIcon />
+                          Has a piano
+                          <span className="piano-toggle-state" aria-hidden="true">
+                            {draftHasPiano ? "✓ On" : "Off"}
+                          </span>
+                        </button>
+                      )}
                       <div className="edit-actions">
                         <button
                           type="button"
                           className="btn btn-primary"
-                          onClick={() => void saveEdit(place.id)}
+                          onClick={() => void saveEdit(place)}
                         >
                           Save
                         </button>
