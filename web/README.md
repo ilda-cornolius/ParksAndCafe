@@ -8,4 +8,4 @@ npm install
 npm run dev
 ```
 
-Sign in with Google (same Firebase project as Android). Filter by All / Parks / Cafes; edit name & notes; delete; open coordinates in Google Maps.
+Sign in with Google (same Firebase project as Android). Filter by All / Parks / Cafes; edit name & notes; mark that a cafe has a piano (in Edit); delete; open coordinates in Google Maps.

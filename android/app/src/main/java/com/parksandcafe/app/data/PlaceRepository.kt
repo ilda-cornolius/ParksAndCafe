@@ -12,6 +12,7 @@ data class PlaceDraft(
     val type: PlaceType,
     val name: String? = null,
     val notes: String? = null,
+    val hasPiano: Boolean = false,
 )
 
 class PlaceRepository(
@@ -22,7 +23,7 @@ class PlaceRepository(
         val user = auth.currentUser
             ?: throw IllegalStateException("Not signed in")
 
-        val data = hashMapOf(
+        val data = hashMapOf<String, Any?>(
             "lat" to draft.lat,
             "lng" to draft.lng,
             "type" to draft.type.firestoreValue,
@@ -31,6 +32,9 @@ class PlaceRepository(
             "name" to draft.name,
             "notes" to draft.notes,
         )
+        if (draft.type == PlaceType.CAFE && draft.hasPiano) {
+            data["hasPiano"] = true
+        }
 
         val ref = db.collection(COLLECTION).add(data).await()
         return ref.id

@@ -16,11 +16,14 @@
     <string name="saving_cafe">Saving cafe…</string>
     <string name="saved_park">Park saved</string>
     <string name="saved_cafe">Cafe saved</string>
+    <string name="saved_cafe_with_piano">Cafe with piano saved</string>
     <string name="error_location">Could not get location. Check GPS and permissions.</string>
     <string name="error_auth">Sign in first — open Parks &amp; Cafe.</string>
     <string name="error_save">Could not save. Try again.</string>
     <string name="permission_needed">Location permission is required to save spots.</string>
     <string name="quick_save_title">Save this spot?</string>
+    <string name="quick_save_piano">Cafe has a piano</string>
+    <string name="quick_save_cafe_piano_hint">with piano</string>
     <string name="quick_save_dismiss">Not now</string>
     <string name="maps_save_title">When Maps opens</string>
     <string name="maps_save_body">Show Park / Cafe when Google Maps is in the foreground. Requires Accessibility access (Maps package only).</string>

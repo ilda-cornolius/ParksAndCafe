@@ -3,7 +3,7 @@
 Kotlin app with:
 
 1. **Home-screen widget** — Park / Cafe one-tap GPS save  
-2. **Maps quick-save** — when Google Maps is foreground, show a translucent Park / Cafe sheet  
+2. **Maps quick-save** — when Google Maps is foreground, show a translucent Park / Cafe sheet, with an optional piano toggle for cafes  
 
 Both paths write the same Firestore `places` documents.
 
@@ -42,6 +42,7 @@ Both paths write the same Firestore `places` documents.
 3. Open **Google Maps**. After a short debounce, the quick-save sheet should appear.  
 4. Use **Maps save is on / paused** in the app to stop prompts without disabling Accessibility.  
 5. **Preview quick-save UI** exercises the sheet without Maps.
+6. For a cafe with a piano, turn on **Cafe has a piano** in the sheet, then tap **Cafe**. The toggle starts off each time and is ignored when you tap **Park**. Widget saves stay one tap; mark those cafes with **Edit** in the web app.
 
 ### How it works
 

@@ -27,6 +27,7 @@ class SavePlaceService : JobIntentService() {
     override fun onHandleWork(intent: Intent) {
         val typeName = intent.getStringExtra(EXTRA_TYPE) ?: return
         val type = PlaceType.valueOf(typeName)
+        val hasPiano = type == PlaceType.CAFE && intent.getBooleanExtra(EXTRA_HAS_PIANO, false)
 
         val auth = FirebaseAuth.getInstance()
         if (auth.currentUser == null) {
@@ -55,13 +56,14 @@ class SavePlaceService : JobIntentService() {
                         lat = location.latitude,
                         lng = location.longitude,
                         type = type,
+                        hasPiano = hasPiano,
                     )
                 )
             }
-            val msg = if (type == PlaceType.PARK) {
-                getString(R.string.saved_park)
-            } else {
-                getString(R.string.saved_cafe)
+            val msg = when {
+                type == PlaceType.PARK -> getString(R.string.saved_park)
+                hasPiano -> getString(R.string.saved_cafe_with_piano)
+                else -> getString(R.string.saved_cafe)
             }
             showToast(msg)
             notifySaved(msg)
@@ -114,12 +116,14 @@ class SavePlaceService : JobIntentService() {
     companion object {
         private const val JOB_ID = 1001
         private const val EXTRA_TYPE = "place_type"
+        private const val EXTRA_HAS_PIANO = "has_piano"
         private const val CHANNEL_ID = "parks_cafe_saves"
         private const val NOTIFICATION_ID = 42
 
-        fun enqueue(context: Context, type: PlaceType) {
+        fun enqueue(context: Context, type: PlaceType, hasPiano: Boolean = false) {
             val intent = Intent(context, SavePlaceService::class.java).apply {
                 putExtra(EXTRA_TYPE, type.name)
+                putExtra(EXTRA_HAS_PIANO, type == PlaceType.CAFE && hasPiano)
             }
             enqueueWork(context, SavePlaceService::class.java, JOB_ID, intent)
         }

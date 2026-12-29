@@ -1,9 +1,11 @@
 package com.parksandcafe.app
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import com.google.firebase.auth.FirebaseAuth
 import com.parksandcafe.app.databinding.ActivityQuickSaveBinding
 import com.parksandcafe.app.widget.SavePlaceService
@@ -28,6 +30,18 @@ class QuickSaveActivity : AppCompatActivity() {
 
         binding.btnPark.setOnClickListener { save(PlaceType.PARK) }
         binding.btnCafe.setOnClickListener { save(PlaceType.CAFE) }
+
+        // Optional: Park and Cafe still save in one tap when this is left off.
+        binding.btnPiano.addOnCheckedChangeListener { _, isChecked ->
+            binding.cafePianoHint.isVisible = isChecked
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        // A new prompt is for a new spot, so the piano choice starts off again.
+        binding.btnPiano.isChecked = false
     }
 
     private fun save(type: PlaceType) {
@@ -37,7 +51,8 @@ class QuickSaveActivity : AppCompatActivity() {
             finish()
             return
         }
-        SavePlaceService.enqueue(this, type)
+        val hasPiano = type == PlaceType.CAFE && binding.btnPiano.isChecked
+        SavePlaceService.enqueue(this, type, hasPiano)
         finish()
     }
 

@@ -17,7 +17,7 @@ ParksAndCafe/
 |--------|------|
 | **Android widget** | Two big home-screen buttons. Tap → GPS → save as park or cafe |
 | **Maps quick-save** | When Google Maps opens, a translucent Park / Cafe sheet (debounced) |
-| **Web** | Sign in, filter parks/cafes, rename, notes, delete, open in Maps |
+| **Web** | Sign in, filter parks/cafes, rename, notes, mark cafes with a piano, delete, open in Maps |
 
 Brand: moss green + espresso — glanceable while driving, not generic Material purple.
 
@@ -116,6 +116,7 @@ Open the URL Vite prints (usually http://localhost:5173). Sign in with the same 
 | `userId` | string | Firebase Auth UID |
 | `name` | string? | Optional |
 | `notes` | string? | Optional |
+| `hasPiano` | boolean? | Optional; `true` when a cafe has a piano. Missing counts as `false` |
 
 ---
 
